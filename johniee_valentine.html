@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Johniee Mama ❤️</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  font-family:'Segoe UI',sans-serif;
+  background:linear-gradient(135deg,#ff758c,#ff7eb3);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+  color:white;
+}
+
+.card{
+  background:rgba(255,255,255,0.18);
+  backdrop-filter:blur(14px);
+  border-radius:25px;
+  padding:30px;
+  width:90%;
+  max-width:420px;
+  text-align:center;
+  box-shadow:0 25px 45px rgba(0,0,0,0.35);
+  animation:fade 1.5s ease;
+}
+
+h1{margin-top:0;font-size:28px;}
+h2{margin-bottom:8px;}
+
+input{
+  width:80%;
+  padding:12px;
+  border-radius:25px;
+  border:none;
+  outline:none;
+  text-align:center;
+  font-size:16px;
+}
+
+button{
+  margin-top:12px;
+  padding:12px 28px;
+  border-radius:25px;
+  border:none;
+  background:white;
+  color:#ff4d6d;
+  font-size:16px;
+  cursor:pointer;
+  transition:0.2s;
+}
+button:hover{transform:scale(1.08);}
+
+.hidden{display:none;}
+
+#letter{
+  margin-top:15px;
+  line-height:1.6;
+  height:220px;          /* fixed height */
+  overflow-y:auto;       /* enable scrolling */
+  white-space:pre-line;
+  padding-right:8px;
+}
+
+/* smooth scrollbar */
+#letter::-webkit-scrollbar{
+  width:6px;
+}
+#letter::-webkit-scrollbar-thumb{
+  background:rgba(255,255,255,0.5);
+  border-radius:10px;
+}
+
+@keyframes fade{
+  from{opacity:0;transform:scale(0.9);}
+  to{opacity:1;transform:scale(1);}
+}
+
+.heart{
+  position:absolute;
+  bottom:-10px;
+  font-size:22px;
+  animation:float 7s linear infinite;
+  opacity:0.8;
+}
+@keyframes float{
+  0%{transform:translateY(0);opacity:0;}
+  30%{opacity:1;}
+  100%{transform:translateY(-110vh);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>Hey Johniee mama ❤️</h1>
+  <p>This surprise is locked by love 💌</p>
+
+  <input type="password" id="pass" placeholder="Enter password">
+  <br>
+  <button onclick="unlock()">Unlock My Heart 💖</button>
+
+  <div id="content" class="hidden">
+    <h2>Distance Doesn’t Matter 🌍❤️</h2>
+    <div id="letter"></div>
+
+    <p>Will you be my Valentine? 🌹</p>
+    <button onclick="accepted()">YES 😍</button>
+    <button onclick="accepted()">ALWAYS 💕</button>
+  </div>
+</div>
+
+<audio id="music" loop>
+  <source src="sivantha-kangal.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const message = `Johniee mama ❤️
+
+I know we’ve had many fights these days,
+and sometimes it feels heavy.
+But I promise you — this phase will pass.
+
+No matter what,
+my heart is choosing you, every single day.
+We will get through this together.
+
+One day, we’ll look back at all this,
+smile, and realize it only made us stronger.
+We will marry and build a life
+full of peace, laughter, and endless love.
+
+No matter the distance,
+no matter the struggles —
+my love for you remains the same.
+
+LOVE YOU. ALWAYS 💖`;
+
+let i = 0;
+
+function unlock(){
+  if(document.getElementById("pass").value === "loveyou3000"){
+    document.getElementById("content").classList.remove("hidden");
+    document.getElementById("music").play();
+    typeText();
+  } else {
+    alert("Wrong password 😜 Only my heart knows it!");
+  }
+}
+
+function typeText(){
+  if(i < message.length){
+    document.getElementById("letter").innerHTML += message.charAt(i);
+    i++;
+    setTimeout(typeText,40);
+  }
+}
+
+function accepted(){
+  alert("No distance, no fights — only US forever ❤️🥹");
+}
+
+setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤️";
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=(Math.random()*18+14)+"px";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),7000);
+},300);
+</script>
+
+</body>
+</html>
